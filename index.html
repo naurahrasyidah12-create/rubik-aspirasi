@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUBIK — Ruang Suara Berjejak</title>
+<style>
+:root{--navy:#142b4a;--blue:#2864a5;--sky:#eaf3fc;--gold:#f2b84b;--ink:#243247;--muted:#68778b;--line:#dce5ef;--white:#fff;--green:#23845b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#f6f8fb;color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:white;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:5}
+.brand{font-size:1.3rem;font-weight:850;letter-spacing:.08em}.brand span{color:var(--gold)}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{border:0;background:transparent;color:#e9f1fa;padding:9px 12px;border-radius:9px;font-weight:650;cursor:pointer}nav button:hover,nav button.active{background:#ffffff20}
+main{max-width:1080px;margin:auto;padding:34px 22px 70px}.hero{background:linear-gradient(120deg,#142b4a,#2864a5);color:white;border-radius:24px;padding:48px 42px;display:grid;grid-template-columns:1.5fr .8fr;gap:25px;align-items:center;box-shadow:0 16px 40px #17345420}
+.eyebrow{color:#f7c96d;font-size:.78rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.hero h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.12;margin:12px 0}.hero p{color:#e0eaf5;max-width:610px}.hero-art{border:1px solid #ffffff40;background:#ffffff12;border-radius:22px;padding:25px;text-align:center}.hero-art .symbol{font-size:5rem;line-height:1.2}.hero-art strong{display:block;font-size:1.05rem}.hero-art small{color:#d9e7f5}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{border:0;border-radius:11px;padding:12px 18px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}.primary{background:var(--gold);color:#1c2d43}.secondary{background:white;color:var(--navy)}.outline{background:transparent;border:1px solid var(--line);color:var(--navy)}.blue{background:var(--blue);color:white}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}.stat,.panel,.feature{background:white;border:1px solid var(--line);border-radius:17px;padding:20px}.stat b{font-size:1.7rem;color:var(--navy);display:block}.stat span{color:var(--muted);font-size:.9rem}
+.section{margin-top:34px}.section h2{color:var(--navy);margin:0 0 8px;font-size:1.7rem}.section-intro{color:var(--muted);margin:0 0 18px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature .icon{font-size:1.7rem}.feature h3{margin:8px 0 4px;color:var(--navy)}.feature p{margin:0;color:var(--muted);font-size:.94rem}
+.panel{max-width:760px;margin:20px auto;padding:28px}.panel h2{margin-top:0;color:var(--navy)}label{display:block;font-weight:700;margin:15px 0 6px}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #cbd7e4;border-radius:10px;background:#fff;font:inherit;color:var(--ink)}textarea{min-height:125px;resize:vertical}.hint{color:var(--muted);font-size:.85rem}.checkrow{display:flex;gap:10px;align-items:flex-start;margin:15px 0}.checkrow input{width:auto;margin-top:6px}.checkrow label{margin:0;font-weight:500}
+.notice{background:#fff8e8;border:1px solid #f1d99c;padding:13px 15px;border-radius:11px;color:#6d5420;font-size:.9rem;margin:16px 0}
+.result{background:var(--sky);border:1px solid #c9dced;padding:18px;border-radius:13px;margin-top:18px}.ticket{font-size:1.4rem;font-weight:850;letter-spacing:.08em;color:var(--navy)}
+.hidden{display:none!important}.status{display:inline-block;background:#eaf3fc;color:#245b91;padding:5px 10px;border-radius:20px;font-size:.8rem;font-weight:750}.item{border:1px solid var(--line);padding:15px;border-radius:12px;margin:12px 0;background:white}.item p{margin:8px 0}.item-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.item small{color:var(--muted)}
+footer{text-align:center;padding:28px;color:var(--muted);border-top:1px solid var(--line);font-size:.9rem}
+@media(max-width:720px){header{align-items:flex-start;flex-direction:column}nav{width:100%}nav button{padding:8px}.hero{grid-template-columns:1fr;padding:32px 24px}.hero-art{display:none}.stats,.features{grid-template-columns:1fr}.panel{padding:20px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">RUANG SUARA <span>BERJEJAK</span></div>
+ <nav>
+  <button class="active" data-page="home">Beranda</button>
+  <button data-page="submit">Kirim Aspirasi</button>
+  <button data-page="track">Lacak Aspirasi</button>
+  <button data-page="admin">Dashboard</button>
+ </nav>
+</header>
+<main>
+<section id="home" class="page">
+ <div class="hero">
+  <div><div class="eyebrow">Suaramu berarti</div><h1>Sampaikan pendapat.<br>Ketahui tindak lanjutnya.</h1>
+   <p>RUBIK adalah ruang aspirasi untuk menyampaikan kritik, saran, dan ide secara tertib, aman, serta bertanggung jawab. Setiap aspirasi memiliki nomor pelacakan agar prosesnya lebih transparan.</p>
+   <div class="actions"><button class="btn primary" onclick="showPage('submit')">Sampaikan Aspirasi</button><button class="btn secondary" onclick="showPage('track')">Lacak Laporan</button></div>
+  </div>
+  <div class="hero-art"><div class="symbol">◈</div><strong>RUANG SUARA BERJEJAK</strong><small>Dengar • Tinjau • Tindak lanjuti</small></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><b id="totalCount">0</b><span>Aspirasi masuk di perangkat ini</span></div>
+  <div class="stat"><b>4 tahap</b><span>Alur pemantauan aspirasi</span></div>
+  <div class="stat"><b>1 tujuan</b><span>Komunikasi yang lebih terbuka</span></div>
+ </div>
+ <div class="section"><h2>Mengapa RUBIK?</h2><p class="section-intro">Aspirasi tidak seharusnya berhenti setelah disampaikan.</p>
+  <div class="features">
+   <div class="feature"><div class="icon">🗣️</div><h3>Bebas menyampaikan</h3><p>Sampaikan kritik, saran, keluhan, atau ide dengan bahasa yang sopan dan jelas.</p></div>
+   <div class="feature"><div class="icon">🔒</div><h3>Identitas pilihan</h3><p>Pengguna dapat memilih mengirim laporan tanpa mencantumkan nama.</p></div>
+   <div class="feature"><div class="icon">🔎</div><h3>Dapat dilacak</h3><p>Nomor laporan membantu pengguna memantau status aspirasi yang dikirim.</p></div>
+  </div>
+ </div>
+ <div class="notice"><b>Catatan prototipe:</b> Versi demonstrasi ini menyimpan data hanya pada browser/perangkat yang digunakan. Data belum dikirim ke server atau dapat dilihat oleh pengelola dari perangkat lain.</div>
+</section>
+
+<section id="submit" class="page hidden">
+ <div class="panel"><h2>Kirim Aspirasi</h2><p class="section-intro">Tuliskan pendapat dengan jelas, sopan, dan berdasarkan hal yang kamu ketahui.</p>
+  <form id="aspirationForm">
+   <label for="category">Kategori aspirasi</label><select id="category" required><option value="">Pilih kategori</option><option>Fasilitas</option><option>Kebersihan dan lingkungan</option><option>Kegiatan sekolah</option><option>Pelayanan</option><option>Peraturan atau kebijakan</option><option>Lainnya</option></select>
+   <label for="subject">Judul aspirasi</label><input id="subject" maxlength="90" placeholder="Contoh: Usulan penambahan tempat sampah" required>
+   <label for="message">Isi aspirasi</label><textarea id="message" maxlength="1200" placeholder="Jelaskan masalah, lokasi (jika relevan), dan usulan perbaikannya..." required></textarea>
+   <div class="checkrow"><input type="checkbox" id="anonymous" checked><label for="anonymous">Kirim secara anonim (nama tidak dicantumkan)</label></div>
+   <div id="nameWrap" class="hidden"><label for="sender">Nama (opsional)</label><input id="sender" maxlength="60" placeholder="Masukkan nama"></div>
+   <div class="notice">Jangan mencantumkan kata-kata yang menghina, menyebarkan hoaks, mengancam, atau membuka data pribadi orang lain. Hindari memasukkan informasi sensitif.</div>
+   <button class="btn blue" type="submit">Kirim Aspirasi</button>
+  </form>
+  <div id="submitResult" class="result hidden" aria-live="polite"></div>
+ </div>
+</section>
+
+<section id="track" class="page hidden">
+ <div class="panel"><h2>Lacak Aspirasi</h2><p class="section-intro">Masukkan nomor laporan yang muncul setelah aspirasi dikirim.</p>
+  <label for="trackId">Nomor laporan</label><input id="trackId" placeholder="Contoh: RBK-123456">
+  <div class="actions"><button class="btn blue" onclick="trackReport()">Cari Status</button></div>
+  <div id="trackResult" aria-live="polite"></div>
+ </div>
+</section>
+
+<section id="admin" class="page hidden">
+ <div class="panel"><h2>Dashboard Pengelola</h2><p class="section-intro">Lihat laporan pada browser ini dan perbarui statusnya. Untuk demo kelas, halaman ini belum memakai akun admin.</p>
+  <div class="notice">Dalam penerapan nyata, dashboard harus dilindungi login dan hanya dapat diakses petugas yang berwenang.</div>
+  <div id="adminList"></div>
+ </div>
+</section>
+</main>
+<footer>RUBIK — Ruang Suara Berjejak · Kebebasan berpendapat yang bertanggung jawab.</footer>
+<script>
+const KEY='rubik_demo_records_v1';
+function records(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+function save(data){localStorage.setItem(KEY,JSON.stringify(data));updateCounts()}
+function updateCounts(){document.getElementById('totalCount').textContent=records().length}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='admin')renderAdmin();if(id==='home')updateCounts();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.getElementById('anonymous').addEventListener('change',e=>document.getElementById('nameWrap').classList.toggle('hidden',e.target.checked));
+function makeId(){return 'RBK-'+Math.floor(100000+Math.random()*900000)}
+document.getElementById('aspirationForm').addEventListener('submit',e=>{
+ e.preventDefault();const anon=document.getElementById('anonymous').checked;
+ const item={id:makeId(),category:document.getElementById('category').value,subject:document.getElementById('subject').value.trim(),message:document.getElementById('message').value.trim(),sender:anon?'Anonim':(document.getElementById('sender').value.trim()||'Tidak dicantumkan'),status:'Diterima',date:new Date().toLocaleString('id-ID')};
+ const data=records();data.unshift(item);save(data);
+ const out=document.getElementById('submitResult');out.classList.remove('hidden');out.innerHTML=`<b>Aspirasi berhasil disimpan di prototipe ini.</b><p>Nomor laporan kamu:</p><div class="ticket">${item.id}</div><p class="hint">Simpan nomor ini untuk mencoba fitur pelacakan. Nomor ini hanya berlaku pada browser/perangkat yang sama.</p><button class="btn outline" onclick="document.getElementById('trackId').value='${item.id}';showPage('track');trackReport()">Lacak laporan</button>`;
+ e.target.reset();document.getElementById('anonymous').checked=true;document.getElementById('nameWrap').classList.add('hidden');
+});
+function trackReport(){const id=document.getElementById('trackId').value.trim().toUpperCase();const item=records().find(x=>x.id===id);const out=document.getElementById('trackResult');if(!id){out.innerHTML='<p class="hint">Masukkan nomor laporan terlebih dahulu.</p>';return}if(!item){out.innerHTML='<div class="result">Laporan tidak ditemukan pada browser ini. Pastikan nomor benar dan gunakan perangkat/browser yang sama dengan saat mengirim.</div>';return}out.innerHTML=`<div class="result"><div class="item-top"><b>${escapeHtml(item.subject)}</b><span class="status">${escapeHtml(item.status)}</span></div><p>Kategori: ${escapeHtml(item.category)}</p><p>Nomor: <b>${item.id}</b></p><small>Dikirim: ${escapeHtml(item.date)}</small><p>${escapeHtml(item.message)}</p><small>Pengirim: ${escapeHtml(item.sender)}</small></div>`}
+function renderAdmin(){const box=document.getElementById('adminList');const data=records();if(!data.length){box.innerHTML='<p class="hint">Belum ada aspirasi pada browser ini.</p>';return}box.innerHTML=data.map(x=>`<div class="item"><div class="item-top"><b>${escapeHtml(x.subject)}</b><span class="status">${escapeHtml(x.status)}</span></div><small>${x.id} · ${escapeHtml(x.category)} · ${escapeHtml(x.date)}</small><p>${escapeHtml(x.message)}</p><small>Pengirim: ${escapeHtml(x.sender)}</small><label for="status-${x.id}">Perbarui status</label><select id="status-${x.id}" onchange="changeStatus('${x.id}',this.value)"><option ${x.status==='Diterima'?'selected':''}>Diterima</option><option ${x.status==='Sedang ditinjau'?'selected':''}>Sedang ditinjau</option><option ${x.status==='Dalam proses penyelesaian'?'selected':''}>Dalam proses penyelesaian</option><option ${x.status==='Selesai'?'selected':''}>Selesai</option><option ${x.status==='Tidak dapat ditindaklanjuti'?'selected':''}>Tidak dapat ditindaklanjuti</option></select></div>`).join('')}
+function changeStatus(id,status){const data=records();const i=data.findIndex(x=>x.id===id);if(i>=0){data[i].status=status;save(data);renderAdmin()}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+updateCounts();
+</script>
+</body></html>
